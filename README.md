@@ -10,21 +10,21 @@ I build defensive security tools with reproducible tests and results that analys
 
 ### Detection engineering
 
-**[Sigma-Forge](https://github.com/NotACop38/Sigma-Forge)** combines Sigma rule authoring, query conversion, and synthetic regression tests for Windows and AI application logs. It targets Splunk SPL and Microsoft Sentinel/Defender KQL, with MITRE ATT&CK and ATLAS mappings.
+**[Sigma-Forge](https://github.com/NotACop38/Sigma-Forge)** is a detection-as-code toolkit and rule set for Windows and LLM gateway logs. The rules compile to Splunk SPL and Microsoft KQL, and their logic is tested offline: each must fire on synthetic attack events and stay silent on benign and near-miss events. A local LLM can also draft new rules with their own test events; drafts are saved only if they pass the same checks.
 
-**[PromptHound](https://github.com/NotACop38/PromptHound)** provides experimental Sigma detections for LLM applications and AI agents, with correlations grouped by tenant. It includes a versioned telemetry schema, SPL/KQL query templates, offline fixture tests, and OWASP LLM Top 10 and MITRE ATLAS mappings.
+**[PromptHound](https://github.com/NotACop38/PromptHound)** is an experimental detection pack for LLM applications and AI agents. Its Sigma rules, mapped to the OWASP LLM Top 10 and to MITRE ATLAS or ATT&CK, target attacks such as prompt injection, jailbreaks, and agent tool abuse. The generated SPL and KQL queries are checked on synthetic data in Splunk Enterprise and the Kusto emulator: they must raise exactly the alerts the rules raise offline.
 
-**[SubStation](https://github.com/NotACop38/SubStation)** pairs Sigma and Zeek rules with synthetic Modbus, DNP3, and Siemens S7 traffic for offline detection testing. It produces PCAP/JSONL artifacts, supports configurable site policies, and checks modeled fields against independent parsers.
+**[SubStation](https://github.com/NotACop38/SubStation)** is a detection pack for industrial protocols (Modbus, DNP3, and Siemens S7), with Sigma and Zeek rules mapped to MITRE ATT&CK for ICS. Its simulator turns attack and benign scenarios into packet captures and event logs, so the rules can be tested without a PLC lab. Zeek and CISA ICSNPP parsers cross-check every generated capture against the simulator's event log.
 
 ### Digital forensics & incident response
 
-**[PhishBowl](https://github.com/NotACop38/PhishBowl)** analyzes `.eml` and `.msg` files offline and produces reports with defanged indicators, evidence sources, and explainable heuristic scores. It flags incomplete analysis and supports optional OSINT enrichment.
+**[PhishBowl](https://github.com/NotACop38/PhishBowl)** triages reported phishing emails (`.eml` and `.msg`) and stays offline unless OSINT enrichment is enabled. It extracts and defangs indicators, unwraps URLs rewritten by Microsoft Safe Links and Proofpoint URL Defense, and explains its risk score rule by rule with the supporting evidence. It flags incomplete analysis and exports a self-contained HTML report plus Cortex XSOAR and Microsoft Sentinel playbook drafts.
 
-**[Casebound](https://github.com/NotACop38/Casebound)** normalizes host triage data into forensic timelines with source references and ATT&CK mappings. Its optional AI summaries render checked fields from cited events and include an audit of rejected claims.
+**[Casebound](https://github.com/NotACop38/Casebound)** merges output from Hayabusa, Chainsaw, Velociraptor, Plaso, and other DFIR tools into one ATT&CK-tagged timeline and case report. An LLM can propose the narrative's claims, but a deterministic verifier checks each one against its cited events. Accepted claims appear as sentences built from those events, and an audit lists the rejected ones.
 
 ### Reverse engineering
 
-**[Sextant](https://github.com/NotACop38/Sextant)** explores binary formats through statistical inference in an offline Rust CLI. It tests candidate layouts against sample bytes and exports supported structures as editable Kaitai Struct definitions, ImHex patterns, Wireshark Lua dissectors, and 010 Editor templates.
+**[Sextant](https://github.com/NotACop38/Sextant)** is a Rust CLI that infers the structure of unknown binary file formats and network protocols from samples. It parses the samples with candidate layouts to find the best fit, reports per-field confidence, and can export the chosen layout as a Kaitai Struct spec, Wireshark Lua dissector, ImHex pattern, or 010 Editor template.
 
 ## Tools & languages
 
