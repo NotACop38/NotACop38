@@ -1,17 +1,13 @@
 # Tyler Graves
 
-**Cybersecurity AI Engineer**
-
-AI security · Detection engineering · Incident response · OT/ICS security · Reverse engineering
+**Cybersecurity AI Engineer** with a background in AI security, detection engineering, incident response, OT/ICS security, and reverse engineering.
 
 [LinkedIn](https://www.linkedin.com/in/tyler-graves-security)
 
-## Current work
+## Current projects
 
-- **AI model integrity.** Runtime monitoring that verifies LLM weights in GPU memory against a signed manifest and, when a byte changes, alerts, restores the original, or stops the model from serving.
-- **Removable-media inspection.** An offline UEFI kiosk, with no operating system underneath, that inspects USB drives against a signed policy before they are carried into an isolated control network.
-- **Air-gap assessment.** Red-team tooling for authorized OT/IT engagements that tests isolation boundaries over acoustic and optical channels, analyzes RF sweeps, and produces verifiable evidence reports.
+- **AI model integrity.** Building a runtime monitor that re-hashes LLM weights in GPU memory against a signed manifest, or a load-time baseline where the server repacks them. If a bit changes, it alerts and can restore the original weights or stop the model from serving.
+- **Removable-media inspection.** Building an offline kiosk that runs as a single UEFI application, with no operating system. It checks USB drives against a signed policy before they are carried into an isolated control network.
+- **Air-gap assessment.** Building red-team tooling for authorized IT/OT engagements. It tests isolation boundaries over acoustic and optical channels, analyzes RF sweeps, and produces verifiable evidence reports.
 
-## Languages
-
-Python · C · Rust · PowerShell · x86-64 assembly
+**Languages:** Python, C, Rust, PowerShell, x86-64 assembly
