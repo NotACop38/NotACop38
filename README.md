@@ -12,4 +12,8 @@
 
 The source for these projects is private.
 
+## CVEs
+
+- **[CVE-2026-137446](https://github.com/ash-project/ash/security/advisories/GHSA-q472-8jmg-pv57)** in Ash, the Elixir framework. Generic actions ran their transaction hooks before authorization, so hook code executed for callers the policies deny. Fixed in 3.39.2.
+
 **Languages:** Python, C, Rust, PowerShell, x86-64 assembly
