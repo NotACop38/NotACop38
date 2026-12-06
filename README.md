@@ -10,4 +10,6 @@
 - **Removable-media inspection.** Building an offline kiosk that runs as a single UEFI application, with no operating system. It checks USB drives against a signed policy before they are carried into an isolated control network.
 - **Air-gap assessment.** Building red-team tooling for authorized IT/OT engagements. It tests isolation boundaries over acoustic and optical channels, analyzes RF sweeps, and produces verifiable evidence reports.
 
+The source for these projects is currently private.
+
 **Languages:** Python, C, Rust, PowerShell, x86-64 assembly
