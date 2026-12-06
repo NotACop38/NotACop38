@@ -6,9 +6,9 @@
 
 ## Current projects
 
-- **AI model integrity.** Building a runtime monitor that re-hashes LLM weights in GPU memory against a signed manifest, or a load-time baseline where the server repacks them. If a bit changes, it alerts and can restore the original weights or stop the model from serving.
-- **Removable-media inspection.** Building an offline kiosk that runs as a single UEFI application, with no operating system. It checks USB drives against a signed policy before they are carried into an isolated control network.
-- **Air-gap assessment.** Building red-team tooling for authorized IT/OT engagements. It tests isolation boundaries over acoustic and optical channels, analyzes RF sweeps, and produces verifiable evidence reports.
+- **AI model integrity.** Building a runtime monitor that continuously re-hashes LLM weights in GPU memory with hand-written PTX, measuring them against a signed BLAKE3 Merkle manifest — or a load-time baseline where the runtime repacks tensors — within a fixed memory-bandwidth budget. A single flipped bit, from silent hardware corruption or a Rowhammer attack, is localized to the tensor and byte, then alerted, repaired from the sealed copy, or used to fail the model closed.
+- **Removable-media inspection.** Building an offline kiosk that boots as a single UEFI application — no operating system, no network stack, no shell — and parses hostile USB media with its own bounded C rather than any OS filesystem driver. MBR/GPT partitions and FAT/exFAT volumes are decoded by fuzzed, allocation-free code with checked arithmetic and no pointer casts over on-disk structures; each file is hashed in a single pass with SHA-NI assembly, judged against an Ed25519-signed policy, and committed to a hash-chained audit log before any verdict shows.
+- **Air-gap assessment.** Building a red-team toolkit for authorized industrial (OT/ICS) engagements that defeats air gaps and models the full attack chain. It carries data across isolated boundaries over covert acoustic (Reed–Solomon-coded FSK) and optical (screen-to-camera) channels, triages the RF spectrum from `rtl_power` and `hackrf_sweep` captures, and chains discovery, credential access, persistence, and C2 — tunneling and exfiltrating over live industrial protocols such as Modbus. Every action lands in a verifiable evidence pack.
 
 The source for these projects is currently private.
 
