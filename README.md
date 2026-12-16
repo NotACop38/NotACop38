@@ -16,6 +16,7 @@ The source for these projects is private.
 
 ## CVEs
 
+- **[CVE-2026-152186](https://github.com/oban-bg/oban_web/security/advisories/GHSA-w6r9-q7f6-fcc4)** (Critical, CVSS 9.3) in Oban Web, the dashboard for the Elixir job library Oban. The standalone oban-dash image shipped a hard-coded `secret_key_base`, so an attacker could bypass Basic Auth and read-only mode. Fixed in 2.13.4.
 - **[CVE-2026-142372](https://github.com/team-alembic/ash_authentication/security/advisories/GHSA-w35m-cw7f-6fpm)** (Critical, CVSS 9.1) in AshAuthentication, the authentication extension for Ash. When an OAuth2 or OIDC user lookup returned nothing, sign-in fell back to matching an account by its upsert identity, so an attacker who controls an identity provider account could be signed in as another local user. Fixed in 4.15.3 and 5.0.0-rc.20.
 - **[CVE-2026-141258](https://github.com/livebook-dev/livebook/security/advisories/GHSA-wf7x-6vrg-w474)** (High, CVSS 8.9) in Livebook, the interactive notebook app for Elixir. Notebook attachments were served as HTML on the Livebook origin, so an imported notebook could run code on the host when a user clicked a link. Fixed in 0.19.12 and 0.18.8.
 - **[CVE-2026-125657](https://github.com/ash-project/ash_graphql/security/advisories/GHSA-f6hw-6rgq-76gr)** (High, CVSS 8.7) in AshGraphql, the GraphQL extension for the Elixir framework Ash. The Relay `node` query bypassed the configured depth limit, allowing denial of service through a single deeply nested request. Fixed in 1.13.1.
