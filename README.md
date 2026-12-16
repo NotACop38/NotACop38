@@ -27,6 +27,7 @@ The source for these projects is private.
 - **[CVE-2026-149224](https://github.com/ash-project/ash_phoenix/security/advisories/GHSA-9j89-x2fw-gqv7)** (Medium, CVSS 6.0) in AshPhoenix, the Phoenix integration for Ash. `AshPhoenix.FilterForm` built filters without applying field policies, so a user could probe the values of hidden fields through filter results. Fixed in 2.3.27.
 - **[CVE-2026-144442](https://github.com/phoenixframework/phoenix_live_view/security/advisories/GHSA-j3px-pm98-mpw3)** (Medium, CVSS 5.3) in Phoenix LiveView. `dynamic_tag/1` accepted tag names containing spaces, `/`, or `=`, allowing attribute injection and cross-site scripting wherever an attacker can influence the tag name. Fixed in 1.0.21, 1.1.35, and 1.2.16.
 - **[CVE-2026-137446](https://github.com/ash-project/ash/security/advisories/GHSA-q472-8jmg-pv57)** (Low, CVSS 2.1) in Ash itself. Generic actions ran their transaction hooks before authorization, so hook code executed for callers the policies deny. Fixed in 3.39.2.
+- **[CVE-2026-146897](https://github.com/oban-bg/oban_web/security/advisories/GHSA-hfx3-3q4m-rqmw)** (Low, CVSS 2.0) in Oban Web. Search suggestion highlighting rendered values without escaping, allowing stored HTML injection in the dashboard. Fixed in 2.13.4.
 
 ## Open Source Contributions
 
