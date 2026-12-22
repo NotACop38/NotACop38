@@ -36,6 +36,8 @@ The source for these projects is private.
 - **[CVE-2026-137446](https://github.com/ash-project/ash/security/advisories/GHSA-q472-8jmg-pv57)** (Low, CVSS 2.1) in Ash itself. Generic actions ran their transaction hooks before authorization, so hook code executed for callers the policies deny. Fixed in 3.39.2.
 - **[CVE-2026-146897](https://github.com/oban-bg/oban_web/security/advisories/GHSA-hfx3-3q4m-rqmw)** (Low, CVSS 2.0) in Oban Web. Search suggestion highlighting rendered values without escaping, allowing stored HTML injection in the dashboard. Fixed in 2.13.4.
 
+**Reserved, pending publication:** CVE-2026-113424, CVE-2026-135825, CVE-2026-141675, CVE-2026-145720, CVE-2026-156205. Details will be added when each advisory is published.
+
 ## Open Source Contributions
 
 - **team-alembic/ash_authentication.** Rejects an OAuth2 or OIDC sign-in when the identity's user can no longer be read. [Commit](https://github.com/team-alembic/ash_authentication/commit/c3643ab9ba81838f0d7a7f4e864b997fb3d80c8d) · [GHSA-w35m-cw7f-6fpm](https://github.com/team-alembic/ash_authentication/security/advisories/GHSA-w35m-cw7f-6fpm)
